@@ -7,8 +7,8 @@
 
 #![forbid(unsafe_code)]
 
-use std::fmt;
 use std::collections::BTreeMap;
+use std::fmt;
 
 /// Errors for `RegistryError` operations. Fail-fast: invalid input is rejected.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,13 +41,23 @@ pub struct Registry {
 
 impl Registry {
     /// Empty registry.
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Register `key -> value`. Fails on empty key or duplicate.
-    pub fn register(&mut self, key: impl Into<String>, value: impl Into<String>) -> Result<(), RegistryError> {
+    pub fn register(
+        &mut self,
+        key: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Result<(), RegistryError> {
         let key = key.into();
-        if key.trim().is_empty() { return Err(RegistryError::EmptyKey); }
-        if self.items.contains_key(&key) { return Err(RegistryError::Duplicate(key)); }
+        if key.trim().is_empty() {
+            return Err(RegistryError::EmptyKey);
+        }
+        if self.items.contains_key(&key) {
+            return Err(RegistryError::Duplicate(key));
+        }
         self.items.insert(key, value.into());
         Ok(())
     }
@@ -59,14 +69,20 @@ impl Registry {
 
     /// Remove an entry; fails if absent.
     pub fn remove(&mut self, key: &str) -> Result<String, RegistryError> {
-        self.items.remove(key).ok_or_else(|| RegistryError::NotFound(key.to_string()))
+        self.items
+            .remove(key)
+            .ok_or_else(|| RegistryError::NotFound(key.to_string()))
     }
 
     /// Number of entries.
-    pub fn len(&self) -> usize { self.items.len() }
+    pub fn len(&self) -> usize {
+        self.items.len()
+    }
 
     /// Whether the registry is empty.
-    pub fn is_empty(&self) -> bool { self.items.is_empty() }
+    pub fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
 }
 
 #[cfg(test)]
@@ -91,19 +107,27 @@ mod tests {
     fn duplicate_key_fails() {
         let mut r = Registry::new();
         r.register("x", "1").unwrap();
-        assert!(matches!(r.register("x", "2"), Err(RegistryError::Duplicate(_))));
+        assert!(matches!(
+            r.register("x", "2"),
+            Err(RegistryError::Duplicate(_))
+        ));
     }
 
     #[test]
     fn remove_missing_fails() {
-        assert!(matches!(Registry::new().remove("nope"), Err(RegistryError::NotFound(_))));
+        assert!(matches!(
+            Registry::new().remove("nope"),
+            Err(RegistryError::NotFound(_))
+        ));
     }
 
     #[test]
     fn empty_key_fails() {
-        assert_eq!(Registry::new().register("  ", "v"), Err(RegistryError::EmptyKey));
+        assert_eq!(
+            Registry::new().register("  ", "v"),
+            Err(RegistryError::EmptyKey)
+        );
     }
-
 }
 
 /// Backwards-compatible component handle (kept for existing callers/tests).
@@ -115,6 +139,8 @@ pub struct Component {
 impl Component {
     /// Create the component handle.
     pub fn new() -> Self {
-        Self { name: "SigmaOS Component" }
+        Self {
+            name: "SigmaOS Component",
+        }
     }
 }
