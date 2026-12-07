@@ -14,3 +14,9 @@ depends_on = ["SigmaOS-common", "SigmaOS-system"]
 status = "Implemented"
 test_evidence = "Compiles and passes AAA unit tests"
 next_milestone = "Hardware and runtime integration"
+
+[consolidation]
+status = "consolidated"
+into = "SigmaOS-system-service"
+date = "2026-12-08"
+note = "Generated scaffold stub (Registry placeholder); working implementation already exists in SigmaOS-system-service. Repo archived (reversible via unarchive)."
