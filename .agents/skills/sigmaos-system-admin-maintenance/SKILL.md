@@ -1,6 +1,6 @@
 ---
 name: sigmaos-system-admin-maintenance
-description: Maintain SigmaOS-system-admin (system): System administration toolkit (services, disks, logs)
+description: "Maintain SigmaOS-system-admin (system): System administration toolkit (services, disks, logs)"
 ---
 
 # SigmaOS-system-admin Maintenance & Parity Skill
