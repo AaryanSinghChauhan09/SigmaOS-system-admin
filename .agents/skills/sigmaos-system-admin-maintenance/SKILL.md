@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-system-admin` code, tests, manifests,
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "user-manager", "group-manager", "cron-timer-engine" |
 | **Depends on** | "SigmaOS-common", "SigmaOS-system" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** Compiles and passes AAA unit tests
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml, component-ci.yml
+- **Git State:** `main` @ 6f38ce9; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
