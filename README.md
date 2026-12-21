@@ -7,6 +7,12 @@
 - **Provides:** `user-manager`, `group-manager`, `cron-timer-engine`
 - **Depends on:** `SigmaOS-common`, `SigmaOS-system`
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-system-service`
+
+Generated scaffold stub (Registry placeholder); working implementation already exists in SigmaOS-system-service. Repo archived (reversible via unarchive).
+
 ## CLI
 
 ```
