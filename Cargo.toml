@@ -3,7 +3,7 @@ name = "sigmaos_system_admin"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS system-admin component SigmaOS-native component"
+description = "System administration toolkit (services, disks, logs)"
 
 [lib]
 name = "sigmaos_system_admin"
