@@ -4,7 +4,7 @@ System administration toolkit (services, disks, logs)
 
 ## Component contract
 
-- **Provides:** user-manager, group-manager, cron-timer-engine
+- **Provides:** `user-manager`, `group-manager`, `cron-timer-engine`
 - **Depends on:** SigmaOS-common, SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
