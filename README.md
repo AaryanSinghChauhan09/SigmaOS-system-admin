@@ -70,6 +70,4 @@ rather than hand-editing._
 
 ## Depends on
 
-- [SigmaOS-common](https://github.com/AaryanSinghChauhan09/SigmaOS-common) — declared dependency
 - [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — declared dependency
-
